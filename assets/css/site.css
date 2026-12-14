@@ -1,0 +1,351 @@
+/* ============================================================
+   WmTool 官网样式（极简下载页）
+   纯静态、无外部依赖，可直接部署到 EdgeOne 静态托管
+   ============================================================ */
+
+:root {
+  --bg: #06080c;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #e9eff6;
+  --text-dim: #b6c2d0;
+  --muted: #8695a7;
+  --accent: #34e0a1;
+  --accent-2: #7c6cff;
+  --wrap: 1160px;
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+p { margin: 0; }
+
+h1 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 品牌 ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark { width: 30px; height: 30px; flex: none; }
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+
+.brand-text strong { font-size: 16px; letter-spacing: .01em; }
+
+.brand-text em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .14em;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  height: 42px;
+  padding: 0 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.btn svg { width: 18px; height: 18px; }
+
+.btn-sm { height: 36px; font-size: 13.5px; padding: 0 16px; }
+
+.btn-xl {
+  height: 56px;
+  padding: 0 34px;
+  font-size: 16.5px;
+}
+
+.btn-xl svg { width: 20px; height: 20px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #4bf0b4, #22c98d);
+  color: #03251a;
+  box-shadow: 0 8px 28px rgba(52, 224, 161, .24);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(52, 224, 161, .34);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: rgba(255, 255, 255, .02);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .06);
+}
+
+/* ---------- 下载页 ---------- */
+.landing-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.landing-body::before {
+  content: "";
+  position: fixed;
+  inset: -20% 0 auto 0;
+  height: 820px;
+  background:
+    radial-gradient(42% 42% at 30% 22%, rgba(52, 224, 161, .17), transparent 70%),
+    radial-gradient(38% 38% at 70% 14%, rgba(124, 108, 255, .2), transparent 72%);
+  pointer-events: none;
+}
+
+.landing-body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 55% at 50% 30%, #000 8%, transparent 76%);
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 30%, #000 8%, transparent 76%);
+  pointer-events: none;
+}
+
+.landing {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 48px;
+}
+
+.landing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 620px;
+}
+
+.brand-lg { margin-bottom: 34px; }
+
+.brand-lg .brand-mark { width: 44px; height: 44px; }
+
+.brand-lg .brand-text strong { font-size: 19px; }
+
+.brand-lg .brand-text em { font-size: 11.5px; }
+
+.landing h1 {
+  font-size: clamp(38px, 6vw, 62px);
+}
+
+.grad {
+  background: linear-gradient(100deg, #6cf2c0 0%, #34e0a1 45%, #8f82ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-sub {
+  margin-top: 16px;
+  font-size: 16.5px;
+  color: var(--text-dim);
+}
+
+.landing .btn-xl { margin-top: 40px; }
+
+.landing-meta {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: #6f7d8f;
+}
+
+/* ---------- 页脚 ---------- */
+.landing-footer {
+  position: relative;
+  z-index: 1;
+  padding: 22px 24px 26px;
+  border-top: 1px solid rgba(255, 255, 255, .05);
+}
+
+.landing-footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: #5d6a7b;
+}
+
+.landing-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-links a:hover { color: var(--accent); }
+
+/* ---------- 文档页（协议 / 隐私 / 声明） ---------- */
+.site-header {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 8, 12, .8);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 66px;
+}
+
+.header-actions { margin-left: auto; }
+
+.doc-page { padding: 64px 0 96px; }
+
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.doc-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .3em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.doc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.doc-back:hover { color: var(--accent); }
+
+.doc h1 {
+  font-size: clamp(26px, 3.4vw, 34px);
+  margin-bottom: 10px;
+}
+
+.doc-meta {
+  font-size: 12.5px;
+  color: #6f7d8f;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+
+.doc h2 {
+  font-size: 17px;
+  margin: 32px 0 10px;
+}
+
+.doc p,
+.doc li {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+
+.doc p + p { margin-top: 10px; }
+
+.doc ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.doc li { margin-bottom: 4px; }
+
+.doc a { color: var(--accent); }
+
+.doc strong { color: var(--text); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .landing { padding: 56px 20px 36px; }
+
+  .brand-lg { margin-bottom: 28px; }
+
+  .landing-sub { font-size: 15px; }
+
+  .landing .btn-xl {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 34px;
+  }
+
+  .landing-meta { font-size: 11px; }
+
+  .landing-footer-inner { flex-direction: column; text-align: center; }
+
+  .doc-page { padding: 40px 0 72px; }
+
+  .doc { padding: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .001ms !important; }
+}
